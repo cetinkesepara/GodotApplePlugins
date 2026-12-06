@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> ## Fork changes
+> This is a fork of [xibbon/GodotApplePlugins](https://github.com/xibbon/GodotApplePlugins), not the official plugin.
+>
+> - **Forked from:** `7c2dd33` (upstream `main`, release [Addons build for 7c2dd33](https://github.com/xibbon/GodotApplePlugins/releases/tag/build-7c2dd33a2cb6869a030f0e975ce5a4bb98a8ab9d))
+> - **Tested with:** Godot 4.7 on iOS (Game Center addon only)
+> - **Changes:** see [FORK.md](FORK.md)
+> - **Build:** this fork ships no binaries; build the Game Center addon with `./fork/build_game_center.sh` (see [FORK.md](FORK.md))
+>
+> The documentation below is the original documentation of `7c2dd33` and does not cover the changes of this fork.
+
 ![banner](./doctools/GodotApplePlugins.webp)
 
 Godot Plugins for deep Apple platform integration across macOS, iOS, and visionOS.
