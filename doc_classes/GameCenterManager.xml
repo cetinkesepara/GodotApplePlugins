@@ -54,5 +54,10 @@
 				Emitted after [code skip-lint]authenticate()[/code] finishes. The boolean is [code]true[/code] when [code skip-lint]GKLocalPlayer.local.isAuthenticated[/code] reports success.
 			</description>
 		</signal>
+		<signal name="authentication_view_presented">
+			<description>
+				Emitted when [code skip-lint]authenticate()[/code] presents Apple's Game Center sign-in view. [signal authentication_result] follows once the player signs in or closes the view; Apple may never call back if the player just leaves it open.
+			</description>
+		</signal>
 	</signals>
 </class>

@@ -19,6 +19,7 @@ import SwiftUI
 class GameCenterManager: RefCounted, @unchecked Sendable {
     @Signal("message") var authentication_error: SignalWithArguments<String>
     @Signal("status") var authentication_result: SignalWithArguments<Bool>
+    @Signal var authentication_view_presented: SimpleSignal
 
     var isAuthenticated: Bool = false
 
@@ -38,7 +39,15 @@ class GameCenterManager: RefCounted, @unchecked Sendable {
         localPlayer.authenticateHandler = { viewController, error in
             MainActor.assumeIsolated {
                 if let vc = viewController {
+                    #if canImport(UIKit)
+                    guard topMostViewController() != nil else {
+                        self.authentication_error.emit("No view controller to present the Game Center sign-in view")
+                        self.authentication_result.emit(false)
+                        return
+                    }
+                    #endif
                     presentOnTop(vc)
+                    self.authentication_view_presented.emit()
                     return
                 }
 

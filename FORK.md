@@ -6,7 +6,7 @@ and built; the other addons are untouched.
 
 Changes are listed per fork version, newest first.
 
-## ck-v1.0.0 (in progress)
+## ck-v1.0.0
 Builds on upstream `7c2dd33`.
 
 ### One-step build of the Game Center addon
@@ -35,3 +35,16 @@ only source in git (no binaries), so anyone using it needs a simple way to build
    ```
 3. Copy `fork/out/addons/GodotApplePluginsGameCenter/` and `fork/out/addons/GodotApplePluginsRuntime/` into your
    project's `addons/` folder (with the Godot editor closed).
+
+### Sign-in view signal and fallback
+
+#### Why
+When Apple asks the player to sign in, `authenticate()` presents Apple's sign-in view and emits nothing, so the game
+cannot tell "the sign-in view is open (wait for the player)" from "Apple has not answered yet". When there is no view
+controller to present on, the view is silently dropped and no answer ever comes.
+
+#### What changed (`Sources/GodotGameCenter/GameCenter.swift`, `doc_classes/GameCenterManager.xml`)
+- **New signal `authentication_view_presented`** (no arguments): emitted right after Apple's sign-in view is presented.
+  `authentication_result` still follows when the player signs in or closes the view.
+- **iOS: no view controller to present on** → emits `authentication_error` ("No view controller to present the Game
+  Center sign-in view") and `authentication_result(false)` instead of staying silent.
