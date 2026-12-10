@@ -32,6 +32,18 @@
 				Triggers [code skip-lint]GKLocalPlayer.authenticateHandler[/code], presenting Apple's login sheet when needed. Emits [signal authentication_result] with the new status and [signal authentication_error] if GameKit reports a failure.
 			</description>
 		</method>
+		<method name="icloud_identity">
+			<return type="String" />
+			<description>
+				Returns a mark of the iCloud account as seen on this device: the SHA-256 (hex) of Apple's archived [code skip-lint]FileManager.ubiquityIdentityToken[/code]. Empty when iCloud is not available to the app or the token cannot be archived. The archive differs per device for the same account, so the mark cannot match accounts across devices; compare it only with a value stored on the same device (to notice an iCloud account change there). Needs the app's iCloud entitlement.
+			</description>
+		</method>
+		<method name="is_icloud_available">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] when iCloud is available to the app ([code skip-lint]FileManager.ubiquityIdentityToken[/code] is not nil). Independent of Game Center sign-in; no network request. Needs the app's iCloud entitlement.
+			</description>
+		</method>
 	</methods>
 	<members>
 		<member name="access_point" type="GKAccessPoint" setter="" getter="get_access_point">
@@ -56,7 +68,7 @@
 		</signal>
 		<signal name="authentication_view_presented">
 			<description>
-				Emitted when [code skip-lint]authenticate()[/code] presents Apple's Game Center sign-in view. [signal authentication_result] follows once the player signs in or closes the view; Apple may never call back if the player just leaves it open.
+				Emitted when [code skip-lint]authenticate()[/code] presents Apple's Game Center sign-in view. [signal authentication_result] follows once the player signs in or closes the view; Apple may never call back if the player just leaves it open. From iOS 26 the system shows its own sign-in overlay without handing a view to the game, so this signal is not emitted there.
 			</description>
 		</signal>
 	</signals>

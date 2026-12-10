@@ -8,8 +8,8 @@
 # Same steps as upstream's release (Makefile: build, dist, split-dist), limited to:
 #   - iOS device (arm64), iOS Simulator (arm64 + x86_64), macOS arm64 (the Godot editor on Apple silicon);
 #   - Release configuration, no code signing (Xcode signs the whole game when it is exported).
-# Not built here (kept from an upstream release if needed): macOS x86_64 (Intel Mac editors), the Windows / Linux
-# editor stubs.
+# Not built here: macOS x86_64 (Intel Mac editors) and the Windows / Linux editor stubs; since ck-v1.1.0 the addon's
+# .gdextension lists only what this script builds (ios, macos.arm64). See FORK.md.
 # Why a script instead of `make`: upstream's Makefile uses unquoted paths and breaks when the clone path contains
 # spaces. This script quotes every path and only calls upstream's own helper scripts.
 # Needs: Xcode (xcodebuild), Python 3, and the SwiftGodot macro trusted once in Xcode ("Trust & Enable").

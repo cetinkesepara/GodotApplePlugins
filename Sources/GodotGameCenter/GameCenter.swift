@@ -8,6 +8,7 @@
 import GameKit
 @preconcurrency import SwiftGodotRuntime
 import SwiftUI
+import CryptoKit
 
 #if canImport(UIKit)
     import UIKit
@@ -58,6 +59,25 @@ class GameCenterManager: RefCounted, @unchecked Sendable {
                 self.authentication_result.emit(self.isAuthenticated)
             }
         }
+    }
+
+    /// ck-v1.1.0: true when iCloud is available to this app (Apple's ubiquityIdentityToken is not nil).
+    @Callable
+    func is_icloud_available() -> Bool {
+        return FileManager.default.ubiquityIdentityToken != nil
+    }
+
+    /// ck-v1.1.0: a mark of the iCloud account as seen on THIS device (SHA-256 hex of the archived
+    /// ubiquityIdentityToken); "" when iCloud is not available or the token cannot be archived.
+    /// The archive differs per device for the same account, so only compare marks taken on the same device.
+    @Callable
+    func icloud_identity() -> String {
+        guard let token = FileManager.default.ubiquityIdentityToken,
+              let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: false)
+        else {
+            return ""
+        }
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 }
 
